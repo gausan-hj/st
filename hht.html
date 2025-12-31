@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<title>Warm Wishes for 2026</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body{
+    margin:0;
+    background:linear-gradient(to top,#050b16,#0b1f3a);
+    color:#ffffff;
+    font-family:"PingFang SC","Segoe UI",sans-serif;
+    overflow:hidden;
+}
+
+canvas{
+    position:fixed;
+    top:0;
+    left:0;
+    z-index:0;
+}
+
+.container{
+    position:relative;
+    z-index:1;
+    max-width:720px;
+    margin:12vh auto;
+    padding:30px 25px;
+    text-align:center;
+    line-height:1.9;
+}
+
+h1{
+    font-size:2rem;
+    margin-bottom:25px;
+    font-weight:600;
+}
+
+p{
+    font-size:1.1rem;
+    margin-bottom:18px;
+    opacity:0.95;
+}
+
+button{
+    margin-top:25px;
+    padding:10px 20px;
+    border:none;
+    border-radius:20px;
+    background:#ffd27d;
+    font-size:0.95rem;
+    cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+<canvas id="bg"></canvas>
+
+<div class="container">
+    <h1 id="title">✨ 2026年温暖祝福 ✨</h1>
+
+    <div id="text">
+        <p>愿你在新的一年里，生活轻松自在，心安如水。</p>
+        <p>愿每一个清晨都带来好心情，<br>每一个夜晚都能安稳入睡。</p>
+        <p>
+            愿你的努力被温柔对待，<br>
+            喜悦与平静悄悄围绕你，<br>
+            像最温暖的陪伴，从容而长久。
+        </p>
+    </div>
+
+    <button onclick="toggleLang()">中文 / EN</button>
+</div>
+
+<script>
+let zh = true;
+
+function toggleLang(){
+    if(zh){
+        title.innerHTML = "✨ Warm Wishes for 2026 ✨";
+        text.innerHTML = `
+            <p>May this year bring you peace and ease,<br>and may your heart feel calm and light.</p>
+            <p>May each morning greet you with joy,<br>and each night bring restful sleep.</p>
+            <p>
+                May your efforts be met with kindness,<br>
+                and may happiness and serenity quietly surround you,<br>
+                like the warmest of companions, steady and enduring.
+            </p>
+        `;
+    }else{
+        title.innerHTML = "✨ 2026年温暖祝福 ✨";
+        text.innerHTML = `
+            <p>愿你在新的一年里，生活轻松自在，心安如水。</p>
+            <p>愿每一个清晨都带来好心情，<br>每一个夜晚都能安稳入睡。</p>
+            <p>
+                愿你的努力被温柔对待，<br>
+                喜悦与平静悄悄围绕你，<br>
+                像最温暖的陪伴，从容而长久。
+            </p>
+        `;
+    }
+    zh = !zh;
+}
+
+// 柔和烟花 / 星光效果
+const canvas = document.getElementById("bg");
+const ctx = canvas.getContext("2d");
+
+function resize(){
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+}
+resize();
+window.onresize = resize;
+
+function sparkle(){
+    ctx.fillStyle = "rgba(0,0,0,0.15)";
+    ctx.fillRect(0,0,canvas.width,canvas.height);
+
+    for(let i=0;i<6;i++){
+        const x = Math.random()*canvas.width;
+        const y = Math.random()*canvas.height*0.5;
+        ctx.beginPath();
+        ctx.arc(x,y,2,0,Math.PI*2);
+        ctx.fillStyle = "rgba(255,215,150,0.8)";
+        ctx.fill();
+    }
+}
+
+setInterval(sparkle,600);
+</script>
+</body>
+</html>
